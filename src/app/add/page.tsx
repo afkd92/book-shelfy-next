@@ -8,18 +8,21 @@ import PublisherInput from "@/components/form/PublisherInput";
 import GenreInput from "@/components/form/GenreInput";
 import ReleaseDateInput from "@/components/form/ReleaseDateInput";
 import ConfirmFlagInput from "@/components/form/ConfirmFlagInput";
-import type { PublishFormValues } from "@/types/bookForm";
-import { addPublications } from "@/lib/bookStorage";
+import type { PublishFormValues } from "@/types/publishForm";
+import { addPublications } from "@/lib/publishStorage";
+import VolumeInput from "@/components/form/VolumeInput";
 
 export default function Home() {
   const router = useRouter();
   const { control, handleSubmit, reset } = useForm<PublishFormValues>({
     defaultValues: {
       title: "",
+      volume: "",
       publisher: "",
-      genre: "",
+      genre: "boy",
       releaseDate: "",
       confirmFlag: false,
+      completeFlag: false,
     },
   });
 
@@ -30,7 +33,7 @@ export default function Home() {
   };
 
   return (
-    <main className="py-20 font-sans font-black">
+    <main className="py-20 font-sans">
       <Container maxWidth="sm">
         <Box
           component="form"
@@ -38,15 +41,11 @@ export default function Home() {
           onSubmit={handleSubmit(onSubmit)}
         >
           <TitleInput control={control} />
+          <VolumeInput control={control} />
           <PublisherInput control={control} />
           <GenreInput control={control} />
           <ReleaseDateInput control={control} />
           <ConfirmFlagInput control={control} />
-
-          {/* TODO: 完結フラグは未反映 */}
-          <Button type="button" sx={{ width: 200 }}>
-            完結した！
-          </Button>
 
           <Button type="submit" variant="contained" sx={{ width: 200 }}>
             登録

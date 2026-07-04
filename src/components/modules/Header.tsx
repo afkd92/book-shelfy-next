@@ -17,12 +17,20 @@ export default function Header() {
             alignItems: "center",
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center" }}>
+          <Link
+            href="/"
+            color="inherit"
+            sx={{
+              textDecoration: "none",
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
             <MenuBookIcon sx={{ mr: 1 }} />
             <Typography variant="h5" component="h1">
-              Shelfy
+              shelfy
             </Typography>
-          </Box>
+          </Link>
 
           <Link href="/add" color="inherit">
             <AddCircleOutlinedIcon fontSize="large" />
