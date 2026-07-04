@@ -17,7 +17,7 @@ export default function Home() {
     defaultValues: {
       title: "",
       publisher: "",
-      genre: "",
+      genre: "boy",
       releaseDate: "",
       confirmFlag: false,
     },
@@ -30,7 +30,7 @@ export default function Home() {
   };
 
   return (
-    <main className="py-20 font-sans font-black">
+    <main className="py-20 font-sans">
       <Container maxWidth="sm">
         <Box
           component="form"

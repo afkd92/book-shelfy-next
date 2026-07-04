@@ -20,7 +20,7 @@ export default function Header() {
           <Box sx={{ display: "flex", alignItems: "center" }}>
             <MenuBookIcon sx={{ mr: 1 }} />
             <Typography variant="h5" component="h1">
-              Shelfy
+              shelfy
             </Typography>
           </Box>
 

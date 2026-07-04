@@ -13,9 +13,9 @@ export default function GenreInput({ control }: { control: Control<PublishFormVa
         <FormControl>
           <FormLabel id="genre-label">Genre</FormLabel>
           <RadioGroup {...field} row aria-labelledby="genre-label">
-            <FormControlLabel value="男" control={<Radio />} label="男" />
-            <FormControlLabel value="女" control={<Radio />} label="女" />
-            <FormControlLabel value="その他" control={<Radio />} label="その他" />
+            <FormControlLabel value="boy" control={<Radio />} label="男" />
+            <FormControlLabel value="girl" control={<Radio />} label="女" />
+            <FormControlLabel value="both" control={<Radio />} label="その他" />
           </RadioGroup>
         </FormControl>
       )}
