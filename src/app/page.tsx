@@ -3,7 +3,7 @@ import {
   getPublications,
   getServerPublications,
   subscribePublications,
-} from "@/lib/bookStorage";
+} from "@/lib/publishStorage";
 import { formatDate } from "@/utils/formatDate";
 import { useSyncExternalStore } from "react";
 import {
@@ -23,7 +23,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import Brightness2Icon from "@mui/icons-material/Brightness2";
 import LocalFloristIcon from "@mui/icons-material/LocalFlorist";
 import RollerSkatingIcon from "@mui/icons-material/RollerSkating";
-import { GenreType } from "@/types/bookForm";
+import { GenreType } from "@/types/publishForm";
 
 export default function Home() {
   const publicationsData = useSyncExternalStore(
@@ -109,7 +109,7 @@ export default function Home() {
                 <TableCell>{index + 1}</TableCell>
                 <TableCell>{GenreIcon(item.genre)}</TableCell>
                 <TableCell>{item.title}</TableCell>
-                <TableCell>30</TableCell>
+                <TableCell>{item.volume}</TableCell>
                 <TableCell>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography

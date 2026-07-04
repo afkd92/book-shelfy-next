@@ -1,4 +1,4 @@
-import type { PublishFormValues } from "@/types/bookForm";
+import type { PublishFormValues } from "@/types/publishForm";
 
 const STORAGE_KEY = "shelfy-publication-date";
 const EMPTY_PUBLICATIONS: PublishFormValues[] = [];

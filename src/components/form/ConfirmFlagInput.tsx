@@ -2,7 +2,7 @@
 
 import { FormControlLabel, Switch } from "@mui/material";
 import { Controller, type Control } from "react-hook-form";
-import type { PublishFormValues } from "@/types/bookForm";
+import type { PublishFormValues } from "@/types/publishForm";
 
 export default function ConfirmFlagInput({
   control,
@@ -19,6 +19,7 @@ export default function ConfirmFlagInput({
             <Switch
               {...field}
               checked={value}
+              color="secondary"
               onChange={(e) => onChange(e.target.checked)}
             />
           }
