@@ -4,6 +4,7 @@ import { Box, Button, Container } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import TitleInput from "@/components/form/TitleInput";
+import FuriganaInput from "@/components/form/FuriganaInput";
 import PublisherInput from "@/components/form/PublisherInput";
 import GenreInput from "@/components/form/GenreInput";
 import ReleaseDateInput from "@/components/form/ReleaseDateInput";
@@ -17,6 +18,7 @@ export default function Home() {
   const { control, handleSubmit, reset } = useForm<PublishFormValues>({
     defaultValues: {
       title: "",
+      furigana: "",
       volume: "",
       publisher: "",
       genre: "boy",
@@ -41,6 +43,7 @@ export default function Home() {
           onSubmit={handleSubmit(onSubmit)}
         >
           <TitleInput control={control} />
+          <FuriganaInput control={control} />
           <VolumeInput control={control} />
           <PublisherInput control={control} />
           <GenreInput control={control} />
