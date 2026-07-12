@@ -32,48 +32,60 @@ export default function PublishList({ publishData, updatePublishing }: Props) {
     null,
   );
 
+  const ellipsisSx = {
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  };
+
   return (
     <>
-      <Table>
+      <Table sx={{ tableLayout: "fixed" }}>
         <TableHead>
           <TableRow>
             <TableCell
-              sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
+              align="center"
+              sx={{ width: 40, fontSize: 12, fontWeight: 600, borderBottom: "none" }}
             >
               no
             </TableCell>
             <TableCell
-              sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
+              align="center"
+              sx={{ width: 60, fontSize: 12, fontWeight: 600, borderBottom: "none" }}
             >
-              ジャンル
+              分類
             </TableCell>
             <TableCell
-              sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
+              sx={{ width: 140, fontSize: 12, fontWeight: 600, borderBottom: "none" }}
             >
               出版社
             </TableCell>
             <TableCell
-              sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
+              sx={{ minWidth: 300, fontSize: 12, fontWeight: 600, borderBottom: "none" }}
             >
               タイトル
             </TableCell>
             <TableCell
-              sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
+              align="center"
+              sx={{ width: 60, fontSize: 12, fontWeight: 600, borderBottom: "none" }}
             >
               巻数
             </TableCell>
             <TableCell
-              sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
+              align="center"
+              sx={{ width: 150, fontSize: 12, fontWeight: 600, borderBottom: "none" }}
             >
               発売日
             </TableCell>
             <TableCell
-              sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
+              align="center"
+              sx={{ width: 120, fontSize: 12, fontWeight: 600, borderBottom: "none" }}
             >
               完結フラグ
             </TableCell>
             <TableCell
-              sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
+              align="center"
+              sx={{ width: 60, fontSize: 12, fontWeight: 600, borderBottom: "none" }}
             >
               編集
             </TableCell>
@@ -85,13 +97,17 @@ export default function PublishList({ publishData, updatePublishing }: Props) {
               key={item.title}
               sx={{ backgroundColor: item.completeFlag ? "#aaa" : "#fff" }}
             >
-              <TableCell>{index + 1}</TableCell>
-              <TableCell>{GenreIcon(item.genre)}</TableCell>
-              <TableCell>{item.publisher}</TableCell>
-              <TableCell>{item.title}</TableCell>
-              <TableCell>{item.volume}</TableCell>
-              <TableCell>
-                <Box sx={{ display: "flex", alignItems: "center" }}>
+              <TableCell align="center">{index + 1}</TableCell>
+              <TableCell align="center">{GenreIcon(item.genre)}</TableCell>
+              <TableCell sx={ellipsisSx} title={item.publisher}>
+                {item.publisher}
+              </TableCell>
+              <TableCell sx={ellipsisSx} title={item.title}>
+                {item.title}
+              </TableCell>
+              <TableCell align="center">{item.volume}</TableCell>
+              <TableCell align="center">
+                <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <Typography
                     sx={{
                       fontSize: 14,
@@ -104,22 +120,23 @@ export default function PublishList({ publishData, updatePublishing }: Props) {
                     type="button"
                     color="secondary"
                     onClick={() => setUpdateModalItem(item)}
+                    sx={{ minWidth: 0, padding: 0.5 }}
                   >
                     <UpdateIcon fontSize="small" />
                   </Button>
                 </Box>
               </TableCell>
-              <TableCell>
+              <TableCell align="center">
                 <Button
                   type="button"
                   variant={"outlined"}
                   color="secondary"
                   onClick={() => updateComplete(item.id, !item.completeFlag)}
                 >
-                  完結！
+                  完結
                 </Button>
               </TableCell>
-              <TableCell>
+              <TableCell align="center">
                 <Link href={`/edit/${item.id}`} color="secondary">
                   <EditIcon fontSize="small" />
                 </Link>
