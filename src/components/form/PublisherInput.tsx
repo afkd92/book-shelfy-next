@@ -29,19 +29,20 @@ export default function PublisherInput({
             <MenuItem value="講談社">講談社</MenuItem>
             <MenuItem value="小学館">小学館</MenuItem>
             <MenuItem value="KADOKAWA">KADOKAWA</MenuItem>
-            <MenuItem value="KADOKAWA">スクウェア・エニックス</MenuItem>
-            <MenuItem value="KADOKAWA">白泉社</MenuItem>
-            <MenuItem value="KADOKAWA">秋田書店</MenuItem>
-            <MenuItem value="KADOKAWA">双葉社</MenuItem>
-            <MenuItem value="KADOKAWA">一迅社</MenuItem>
-            <MenuItem value="KADOKAWA">祥伝社</MenuItem>
-            <MenuItem value="KADOKAWA">新書館</MenuItem>
-            <MenuItem value="KADOKAWA">TOブックス</MenuItem>
-            <MenuItem value="KADOKAWA">ジュリアンパブリッシング</MenuItem>
-            <MenuItem value="KADOKAWA">アルファポリス</MenuItem>
-            <MenuItem value="KADOKAWA">フロンティアワークス</MenuItem>
-            <MenuItem value="KADOKAWA">フレックスコミック</MenuItem>
-            <MenuItem value="KADOKAWA">コンパス</MenuItem>
+            <MenuItem value="スクエニ">スクウェア・エニックス</MenuItem>
+            <MenuItem value="白泉社">白泉社</MenuItem>
+            <MenuItem value="秋田書店">秋田書店</MenuItem>
+            <MenuItem value="双葉社">双葉社</MenuItem>
+            <MenuItem value="新潮社">新潮社</MenuItem>
+            <MenuItem value="一迅社">一迅社</MenuItem>
+            <MenuItem value="祥伝社">祥伝社</MenuItem>
+            <MenuItem value="新書館">新書館</MenuItem>
+            <MenuItem value="TOブックス">TOブックス</MenuItem>
+            <MenuItem value="ジュリアンパブリッシング">ジュリアンパブリッシング</MenuItem>
+            <MenuItem value="アルファポリス">アルファポリス</MenuItem>
+            <MenuItem value="フロンティアワークス">フロンティアワークス</MenuItem>
+            <MenuItem value="フレックスコミック">フレックスコミック</MenuItem>
+            <MenuItem value="コンパス">コンパス</MenuItem>
           </Select>
         </FormControl>
       )}
