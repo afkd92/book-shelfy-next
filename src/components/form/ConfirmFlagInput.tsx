@@ -1,24 +1,27 @@
 "use client";
 
 import { FormControlLabel, Switch } from "@mui/material";
-import { Controller, type Control } from "react-hook-form";
-import type { PublishFormValues } from "@/types/publishForm";
+import { Controller, type Control, type FieldValues, type Path } from "react-hook-form";
 
-export default function ConfirmFlagInput({
+type WithConfirmFlag = {
+  confirmFlag: boolean;
+};
+
+export default function ConfirmFlagInput<T extends FieldValues & WithConfirmFlag>({
   control,
 }: {
-  control: Control<PublishFormValues>;
+  control: Control<T>;
 }) {
   return (
     <Controller
-      name="confirmFlag"
+      name={"confirmFlag" as Path<T>}
       control={control}
       render={({ field: { value, onChange, ...field } }) => (
         <FormControlLabel
           control={
             <Switch
               {...field}
-              checked={value}
+              checked={!!value}
               color="secondary"
               onChange={(e) => onChange(e.target.checked)}
             />

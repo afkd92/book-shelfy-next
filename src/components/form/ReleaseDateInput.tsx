@@ -1,13 +1,20 @@
 "use client";
 
 import { TextField } from "@mui/material";
-import { Controller, type Control } from "react-hook-form";
-import type { PublishFormValues } from "@/types/publishForm";
+import { Controller, type Control, type FieldValues, type Path } from "react-hook-form";
 
-export default function ReleaseDateInput({ control }: { control: Control<PublishFormValues> }) {
+type WithReleaseDate = {
+  releaseDate: string;
+};
+
+export default function ReleaseDateInput<T extends FieldValues & WithReleaseDate>({
+  control,
+}: {
+  control: Control<T>;
+}) {
   return (
     <Controller
-      name="releaseDate"
+      name={"releaseDate" as Path<T>}
       control={control}
       render={({ field }) => (
         <TextField

@@ -15,14 +15,14 @@ const theme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#fcf6e1",
+      main: "#8cc3da",
       contrastText: "#353d2f",
     },
     secondary: {
       main: "#353d2f",
     },
     accent: {
-      main: "#bdd9e0",
+      main: "#8cc3da",
     },
     over: {
       main: "#a7a7a7",

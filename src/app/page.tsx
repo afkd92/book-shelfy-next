@@ -1,29 +1,20 @@
 "use client";
+import { useState, useSyncExternalStore } from "react";
 import {
   getPublications,
   getServerPublications,
   subscribePublications,
+  updateRelease,
 } from "@/lib/publishStorage";
-import { formatDate } from "@/utils/formatDate";
-import { useSyncExternalStore } from "react";
-import {
-  Typography,
-  Table,
-  TableHead,
-  TableBody,
-  TableRow,
-  TableCell,
-  TableContainer,
-  Paper,
-  Button,
-  Box,
-} from "@mui/material";
-import UpdateIcon from "@mui/icons-material/Update";
-import EditIcon from "@mui/icons-material/Edit";
-import Brightness2Icon from "@mui/icons-material/Brightness2";
-import LocalFloristIcon from "@mui/icons-material/LocalFlorist";
-import RollerSkatingIcon from "@mui/icons-material/RollerSkating";
-import { GenreType } from "@/types/publishForm";
+import PublishList from "@/components/table/PublishList";
+import { Typography, TableContainer, Paper, Button } from "@mui/material";
+import type { PublishData } from "@/types/publishForm";
+
+function getReleaseSortRank(item: PublishData): number {
+  if (item.completeFlag) return 2;
+  if (!item.releaseDate) return 1;
+  return 0;
+}
 
 export default function Home() {
   const publicationsData = useSyncExternalStore(
@@ -32,138 +23,80 @@ export default function Home() {
     getServerPublications,
   );
 
-  const completePublish = (title: string) => {
-    console.log(title + ": 完結！");
-  };
+  const [sort, setSort] = useState<"title" | "release">("release");
+  const [confirmOnly, setConfirmOnly] = useState(false);
 
-  const updatePublishing = (title: string) => {
-    console.log(title + "の発売日を更新");
-  };
+  const filteredPublications = confirmOnly
+    ? publicationsData.filter((item) => item.confirmFlag)
+    : publicationsData;
 
-  const editPublication = (title: string) => {
-    console.log(title + "を編集");
-  };
+  const viewPublications =
+    sort === "release"
+      ? [...filteredPublications].sort((a, b) => {
+          const rankDiff = getReleaseSortRank(a) - getReleaseSortRank(b);
+          if (rankDiff !== 0) return rankDiff;
+          if (getReleaseSortRank(a) !== 0) return 0;
+          return (
+            new Date(a.releaseDate).getTime() -
+            new Date(b.releaseDate).getTime()
+          );
+        })
+      : [...filteredPublications].sort((a, b) =>
+          (a.furigana ?? "").localeCompare(b.furigana ?? "", "ja"),
+        );
 
   return (
-    <main className="font-sans bg-white p-8 flex flex-col items-center">
-      <Typography
-        component="h2"
-        sx={{
-          paddingInline: 4,
-          fontSize: 14,
-          fontWeight: 600,
-          border: 1,
-          borderRadius: 6,
-          letterSpacing: 2,
-        }}
-        color="accent"
-        gutterBottom
-      >
-        COMIC LIST
-      </Typography>
+    <main className="font-sans bg-white p-8 flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <Typography
+          component="h2"
+          sx={{
+            paddingInline: 4,
+            fontSize: 14,
+            fontWeight: 600,
+            border: 1,
+            borderRadius: 6,
+            letterSpacing: 2,
+          }}
+          color="accent"
+          gutterBottom
+        >
+          COMIC LIST
+        </Typography>
+
+        <nav className="flex gap-6 items-center">
+          <Button
+            type="button"
+            variant={sort === "title" ? "contained" : "outlined"}
+            onClick={() => setSort("title")}
+          >
+            タイトル順
+          </Button>
+
+          <Button
+            type="button"
+            variant={sort === "release" ? "contained" : "outlined"}
+            onClick={() => setSort("release")}
+          >
+            発売日順
+          </Button>
+
+          <Button
+            type="button"
+            variant={confirmOnly ? "contained" : "outlined"}
+            onClick={() => setConfirmOnly((prev) => !prev)}
+          >
+            確定のみ
+          </Button>
+        </nav>
+      </div>
 
       <TableContainer component={Paper} sx={{ boxShadow: 0 }}>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell
-                sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
-              >
-                no
-              </TableCell>
-              <TableCell
-                sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
-              >
-                ジャンル
-              </TableCell>
-              <TableCell
-                sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
-              >
-                タイトル
-              </TableCell>
-              <TableCell
-                sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
-              >
-                巻数
-              </TableCell>
-              <TableCell
-                sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
-              >
-                発売日
-              </TableCell>
-              <TableCell
-                sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
-              >
-                完結フラグ
-              </TableCell>
-              <TableCell
-                sx={{ fontSize: 12, fontWeight: 600, borderBottom: "none" }}
-              >
-                編集
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {publicationsData.map((item, index) => (
-              <TableRow key={item.title}>
-                <TableCell>{index + 1}</TableCell>
-                <TableCell>{GenreIcon(item.genre)}</TableCell>
-                <TableCell>{item.title}</TableCell>
-                <TableCell>{item.volume}</TableCell>
-                <TableCell>
-                  <Box sx={{ display: "flex", alignItems: "center" }}>
-                    <Typography
-                      sx={{
-                        fontSize: 14,
-                        fontWeight: item.confirmFlag ? 900 : 400,
-                      }}
-                    >
-                      {formatDate(item.releaseDate)}
-                    </Typography>
-                    <Button
-                      type="button"
-                      color="secondary"
-                      onClick={() => updatePublishing(item.title)}
-                    >
-                      <UpdateIcon fontSize="small" />
-                    </Button>
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <Button
-                    type="button"
-                    variant={"outlined"}
-                    color="secondary"
-                    onClick={() => completePublish(item.title)}
-                  >
-                    完結！
-                  </Button>
-                </TableCell>
-                <TableCell>
-                  <Button
-                    type="button"
-                    color="secondary"
-                    onClick={() => editPublication(item.title)}
-                  >
-                    <EditIcon fontSize="small" />
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+        <PublishList
+          publishData={viewPublications}
+          updatePublishing={updateRelease}
+        />
       </TableContainer>
     </main>
   );
 }
-
-const GenreIcon = (genre: GenreType) => {
-  switch (genre) {
-    case "boy":
-      return <RollerSkatingIcon sx={{ color: "#7084c8" }} />;
-    case "both":
-      return <Brightness2Icon sx={{ color: "#b383d8" }} />;
-    case "girl":
-      return <LocalFloristIcon sx={{ color: "#d96d8d" }} />;
-  }
-};
