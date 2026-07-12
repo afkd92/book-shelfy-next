@@ -1,0 +1,15 @@
+{
+  "name": "PULSS",
+  "short_name": "PULSS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#F7942A",
+  "icons": [
+    {
+      "src": "/app-logo.png",
+      "sizes": "240x240",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 "use client";
-
-import { AppBar, Box, Grid, Toolbar, Typography, Link } from "@mui/material";
-import MenuBookIcon from "@mui/icons-material/MenuBook";
+import Image from "next/image";
+import { AppBar, Grid, Toolbar, Link } from "@mui/material";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
+import logo from "../../../public/shelfy_logo.png";
 
 export default function Header() {
   return (
@@ -26,10 +26,13 @@ export default function Header() {
               alignItems: "center",
             }}
           >
-            <MenuBookIcon sx={{ mr: 1 }} />
-            <Typography variant="h5" component="h1">
-              shelfy
-            </Typography>
+            <Image
+              src={logo.src}
+              alt="ロゴ"
+              width={logo.width}
+              height={logo.height}
+              className="h-11 w-auto"
+            />
           </Link>
 
           <Link href="/add" color="inherit">
