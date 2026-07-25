@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { AppBar, Grid, Toolbar, Link } from "@mui/material";
+import { AppBar, Grid, Toolbar, Link, Typography } from "@mui/material";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
 import logo from "../../../public/shelfy_logo.png";
 
@@ -35,9 +35,44 @@ export default function Header() {
             />
           </Link>
 
-          <Link href="/add" color="inherit">
-            <AddCircleOutlinedIcon fontSize="large" />
-          </Link>
+          <Grid
+            container
+            direction="row"
+            sx={{
+              gap: 4,
+              alignItems: "center",
+            }}
+          >
+            <Link
+              href="/"
+              color="secondary"
+              sx={{
+                textDecoration: "none",
+                "&:hover .MuiTypography-root": { color: "#fff" },
+              }}
+            >
+              <Typography>calender</Typography>
+            </Link>
+            <Link
+              href="/list"
+              color="secondary"
+              sx={{
+                textDecoration: "none",
+                "&:hover .MuiTypography-root": { color: "#fff" },
+              }}
+            >
+              <Typography>list</Typography>
+            </Link>
+            <Link
+              href="/add"
+              color="inherit"
+              sx={{
+                "&:hover .MuiSvgIcon-root": { color: "#fff" },
+              }}
+            >
+              <AddCircleOutlinedIcon fontSize="large" />
+            </Link>
+          </Grid>
         </Grid>
       </Toolbar>
     </AppBar>

@@ -1,19 +1,22 @@
 "use client";
-import { useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import {
   getPublications,
   getServerPublications,
   subscribePublications,
-  updateRelease,
 } from "@/lib/publishStorage";
-import PublishList from "@/components/table/PublishList";
-import { Typography, TableContainer, Paper, Button } from "@mui/material";
+import { Box, IconButton, Paper, Typography } from "@mui/material";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import type { PublishData } from "@/types/publishForm";
 
-function getReleaseSortRank(item: PublishData): number {
-  if (item.completeFlag) return 2;
-  if (!item.releaseDate) return 1;
-  return 0;
+const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+function toDateKey(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 export default function Home() {
@@ -23,80 +26,126 @@ export default function Home() {
     getServerPublications,
   );
 
-  const [sort, setSort] = useState<"title" | "release">("release");
-  const [confirmOnly, setConfirmOnly] = useState(false);
+  const [viewDate, setViewDate] = useState(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
 
-  const filteredPublications = confirmOnly
-    ? publicationsData.filter((item) => item.confirmFlag)
-    : publicationsData;
+  const publicationsByDate = useMemo(() => {
+    const map = new Map<string, PublishData[]>();
+    for (const item of publicationsData) {
+      if (!item.releaseDate) continue;
+      const items = map.get(item.releaseDate) ?? [];
+      items.push(item);
+      map.set(item.releaseDate, items);
+    }
+    return map;
+  }, [publicationsData]);
 
-  const viewPublications =
-    sort === "release"
-      ? [...filteredPublications].sort((a, b) => {
-          const rankDiff = getReleaseSortRank(a) - getReleaseSortRank(b);
-          if (rankDiff !== 0) return rankDiff;
-          if (getReleaseSortRank(a) !== 0) return 0;
-          return (
-            new Date(a.releaseDate).getTime() -
-            new Date(b.releaseDate).getTime()
-          );
-        })
-      : [...filteredPublications].sort((a, b) =>
-          (a.furigana ?? "").localeCompare(b.furigana ?? "", "ja"),
-        );
+  const calendarDates = useMemo(() => {
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    const startOffset = new Date(year, month, 1).getDay();
+    const gridStart = new Date(year, month, 1 - startOffset);
+
+    return Array.from({ length: 42 }, (_, index) => {
+      const date = new Date(gridStart);
+      date.setDate(gridStart.getDate() + index);
+      return date;
+    });
+  }, [viewDate]);
+
+  const todayKey = toDateKey(new Date());
+  const monthLabel = `${viewDate.getFullYear()}年${viewDate.getMonth() + 1}月`;
 
   return (
     <main className="font-sans bg-white p-8 flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <Typography
-          component="h2"
-          sx={{
-            paddingInline: 4,
-            fontSize: 14,
-            fontWeight: 600,
-            border: 1,
-            borderRadius: 6,
-            letterSpacing: 2,
-          }}
-          color="accent"
-          gutterBottom
+      <div className="flex items-center justify-center gap-4">
+        <IconButton
+          onClick={() =>
+            setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))
+          }
         >
-          COMIC LIST
+          <ChevronLeftIcon />
+        </IconButton>
+        <Typography variant="h6" sx={{ minWidth: 140, textAlign: "center" }}>
+          {monthLabel}
         </Typography>
-
-        <nav className="flex gap-6 items-center">
-          <Button
-            type="button"
-            variant={sort === "title" ? "contained" : "outlined"}
-            onClick={() => setSort("title")}
-          >
-            タイトル順
-          </Button>
-
-          <Button
-            type="button"
-            variant={sort === "release" ? "contained" : "outlined"}
-            onClick={() => setSort("release")}
-          >
-            発売日順
-          </Button>
-
-          <Button
-            type="button"
-            variant={confirmOnly ? "contained" : "outlined"}
-            onClick={() => setConfirmOnly((prev) => !prev)}
-          >
-            確定のみ
-          </Button>
-        </nav>
+        <IconButton
+          onClick={() =>
+            setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))
+          }
+        >
+          <ChevronRightIcon />
+        </IconButton>
       </div>
 
-      <TableContainer component={Paper} sx={{ boxShadow: 0 }}>
-        <PublishList
-          publishData={viewPublications}
-          updatePublishing={updateRelease}
-        />
-      </TableContainer>
+      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 1 }}>
+        {WEEKDAYS.map((weekday) => (
+          <Typography
+            key={weekday}
+            align="center"
+            sx={{ fontSize: 12, fontWeight: 600, color: "text.secondary" }}
+          >
+            {weekday}
+          </Typography>
+        ))}
+
+        {calendarDates.map((date) => {
+          const dateKey = toDateKey(date);
+          const publications = publicationsByDate.get(dateKey) ?? [];
+          const isCurrentMonth = date.getMonth() === viewDate.getMonth();
+          const isToday = dateKey === todayKey;
+
+          return (
+            <Paper
+              key={dateKey}
+              variant="outlined"
+              sx={{
+                minHeight: 96,
+                p: 0.5,
+                display: "flex",
+                flexDirection: "column",
+                gap: 0.5,
+                backgroundColor: isCurrentMonth ? "#fff" : "#f5f5f5",
+                borderColor: isToday ? "secondary.main" : undefined,
+                borderWidth: isToday ? 2 : 1,
+              }}
+            >
+              <Typography
+                sx={{
+                  fontSize: 12,
+                  fontWeight: isToday ? 700 : 400,
+                  color: isCurrentMonth ? "text.primary" : "text.disabled",
+                }}
+              >
+                {date.getDate()}
+              </Typography>
+
+              {publications.map((publication) => (
+                <Typography
+                  key={publication.id}
+                  title={publication.title}
+                  sx={{
+                    fontSize: 11,
+                    backgroundColor: publication.confirmFlag
+                      ? "secondary.main"
+                      : "over.main",
+                    color: "#fff",
+                    borderRadius: 1,
+                    px: 0.5,
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {publication.title}
+                </Typography>
+              ))}
+            </Paper>
+          );
+        })}
+      </Box>
     </main>
   );
 }
