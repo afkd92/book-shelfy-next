@@ -71,6 +71,31 @@ export function updateComplete(targetId: number, isCompleted: boolean) {
   notify();
 }
 
+function getTodayKey(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function advancePastReleases() {
+  const publications = getPublications();
+  const todayKey = getTodayKey();
+  const newPublications = publications.map((publication) => {
+    if (!publication.confirmFlag || !publication.releaseDate) return publication;
+    if (publication.releaseDate >= todayKey) return publication;
+    return {
+      ...publication,
+      volume: String(Number(publication.volume) + 1),
+      releaseDate: "",
+    };
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(newPublications));
+  cachedRaw = null;
+  notify();
+}
+
 export function updatePublication(updateData: PublishData) {
   const publications = getPublications();
   const updatePublications = publications.map((item) => {

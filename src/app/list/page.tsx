@@ -1,6 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import {
+  advancePastReleases,
   getPublications,
   getServerPublications,
   subscribePublications,
@@ -13,7 +14,8 @@ import {
   subscribeListViewPreference,
 } from "@/lib/listViewStorage";
 import PublishList from "@/components/table/PublishList";
-import { Typography, TableContainer, Paper, Button } from "@mui/material";
+import PageBadge from "@/components/modules/PageBadge";
+import { TableContainer, Paper, Button } from "@mui/material";
 import type { PublishData } from "@/types/publishForm";
 
 function getReleaseSortRank(item: PublishData): number {
@@ -57,21 +59,7 @@ export default function Home() {
   return (
     <main className="font-sans bg-white p-8 flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <Typography
-          component="h2"
-          sx={{
-            paddingInline: 4,
-            fontSize: 14,
-            fontWeight: 600,
-            border: 1,
-            borderRadius: 6,
-            letterSpacing: 2,
-          }}
-          color="accent"
-          gutterBottom
-        >
-          COMIC LIST
-        </Typography>
+        <PageBadge>COMIC LIST</PageBadge>
 
         <nav className="flex gap-6 items-center">
           <Button
@@ -96,6 +84,15 @@ export default function Home() {
             onClick={() => setListViewPreference({ confirmOnly: !confirmOnly })}
           >
             確定のみ
+          </Button>
+
+          <Button
+            type="button"
+            variant="contained"
+            color="secondary"
+            onClick={() => advancePastReleases()}
+          >
+            更新
           </Button>
         </nav>
       </div>

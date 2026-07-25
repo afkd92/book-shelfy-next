@@ -18,6 +18,7 @@ import {
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import CloseIcon from "@mui/icons-material/Close";
+import PageBadge from "@/components/modules/PageBadge";
 import type { PublishData } from "@/types/publishForm";
 
 const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
@@ -73,6 +74,10 @@ export default function Home() {
 
   return (
     <main className="font-sans bg-white p-8 flex flex-col gap-4">
+      <div className="flex justify-center">
+        <PageBadge>RELEASE CALENDAR</PageBadge>
+      </div>
+
       <div className="flex items-center justify-center gap-4">
         <IconButton
           onClick={() =>

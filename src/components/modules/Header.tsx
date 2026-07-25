@@ -64,6 +64,16 @@ export default function Header() {
               <Typography>list</Typography>
             </Link>
             <Link
+              href="/memory"
+              color="secondary"
+              sx={{
+                textDecoration: "none",
+                "&:hover .MuiTypography-root": { color: "#fff" },
+              }}
+            >
+              <Typography>memory</Typography>
+            </Link>
+            <Link
               href="/add"
               color="inherit"
               sx={{

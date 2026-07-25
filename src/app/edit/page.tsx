@@ -10,6 +10,7 @@ import ConfirmFlagInput from "@/components/form/ConfirmFlagInput";
 import type { PublishFormValues } from "@/types/publishForm";
 import { addPublications } from "@/lib/publishStorage";
 import VolumeInput from "@/components/form/VolumeInput";
+import PageBadge from "@/components/modules/PageBadge";
 
 export default function EditReleaseDate() {
   const router = useRouter();
@@ -28,11 +29,15 @@ export default function EditReleaseDate() {
   const onSubmit = (data: PublishFormValues) => {
     addPublications(data);
     reset();
-    router.push("/");
+    router.push("/list");
   };
 
   return (
-    <main className="py-20 font-sans">
+    <main className="py-20 font-sans flex flex-col gap-8">
+      <div className="flex justify-center">
+        <PageBadge>EDIT COMIC</PageBadge>
+      </div>
+
       <Container maxWidth="sm">
         <Box
           component="form"
