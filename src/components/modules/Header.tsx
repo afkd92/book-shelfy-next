@@ -31,6 +31,7 @@ export default function Header() {
               alt="ロゴ"
               width={logo.width}
               height={logo.height}
+              loading="eager"
               className="h-11 w-auto"
             />
           </Link>
