@@ -5,9 +5,19 @@ import {
   getServerPublications,
   subscribePublications,
 } from "@/lib/publishStorage";
-import { Box, IconButton, Paper, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Dialog,
+  DialogContent,
+  Grid,
+  IconButton,
+  Paper,
+  Typography,
+} from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import CloseIcon from "@mui/icons-material/Close";
 import type { PublishData } from "@/types/publishForm";
 
 const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
@@ -30,6 +40,9 @@ export default function Home() {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
   });
+
+  const [selectedPublication, setSelectedPublication] =
+    useState<PublishData | null>(null);
 
   const publicationsByDate = useMemo(() => {
     const map = new Map<string, PublishData[]>();
@@ -63,7 +76,9 @@ export default function Home() {
       <div className="flex items-center justify-center gap-4">
         <IconButton
           onClick={() =>
-            setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))
+            setViewDate(
+              (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
+            )
           }
         >
           <ChevronLeftIcon />
@@ -73,14 +88,18 @@ export default function Home() {
         </Typography>
         <IconButton
           onClick={() =>
-            setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))
+            setViewDate(
+              (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
+            )
           }
         >
           <ChevronRightIcon />
         </IconButton>
       </div>
 
-      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 1 }}>
+      <Box
+        sx={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 1 }}
+      >
         {WEEKDAYS.map((weekday) => (
           <Typography
             key={weekday}
@@ -102,6 +121,7 @@ export default function Home() {
               key={dateKey}
               variant="outlined"
               sx={{
+                minWidth: 0,
                 minHeight: 96,
                 p: 0.5,
                 display: "flex",
@@ -126,8 +146,11 @@ export default function Home() {
                 <Typography
                   key={publication.id}
                   title={publication.title}
+                  onClick={() => setSelectedPublication(publication)}
                   sx={{
+                    minWidth: 0,
                     fontSize: 11,
+                    cursor: "pointer",
                     backgroundColor: publication.confirmFlag
                       ? "secondary.main"
                       : "over.main",
@@ -146,6 +169,50 @@ export default function Home() {
           );
         })}
       </Box>
+
+      {selectedPublication && (
+        <Dialog
+          open
+          onClose={() => setSelectedPublication(null)}
+          fullWidth
+          maxWidth="sm"
+          slotProps={{
+            paper: { sx: { paddingBlock: "36px", paddingInline: 4 } },
+          }}
+        >
+          <DialogContent
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 4,
+            }}
+          >
+            <Grid
+              container
+              sx={{
+                gap: 2,
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
+              <Typography>{selectedPublication.title}</Typography>
+              {selectedPublication.volume && (
+                <Typography>{selectedPublication.volume}巻</Typography>
+              )}
+            </Grid>
+
+            <Button
+              type="button"
+              onClick={() => setSelectedPublication(null)}
+              variant="outlined"
+              sx={{ width: "fit-content", marginInline: "auto" }}
+            >
+              閉じる
+            </Button>
+          </DialogContent>
+        </Dialog>
+      )}
     </main>
   );
 }
