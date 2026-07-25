@@ -1,11 +1,17 @@
 "use client";
-import { useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import {
   getPublications,
   getServerPublications,
   subscribePublications,
   updateRelease,
 } from "@/lib/publishStorage";
+import {
+  getListViewPreference,
+  getServerListViewPreference,
+  setListViewPreference,
+  subscribeListViewPreference,
+} from "@/lib/listViewStorage";
 import PublishList from "@/components/table/PublishList";
 import { Typography, TableContainer, Paper, Button } from "@mui/material";
 import type { PublishData } from "@/types/publishForm";
@@ -23,8 +29,11 @@ export default function Home() {
     getServerPublications,
   );
 
-  const [sort, setSort] = useState<"title" | "release">("release");
-  const [confirmOnly, setConfirmOnly] = useState(false);
+  const { sort, confirmOnly } = useSyncExternalStore(
+    subscribeListViewPreference,
+    getListViewPreference,
+    getServerListViewPreference,
+  );
 
   const filteredPublications = confirmOnly
     ? publicationsData.filter((item) => item.confirmFlag)
@@ -68,7 +77,7 @@ export default function Home() {
           <Button
             type="button"
             variant={sort === "title" ? "contained" : "outlined"}
-            onClick={() => setSort("title")}
+            onClick={() => setListViewPreference({ sort: "title" })}
           >
             タイトル順
           </Button>
@@ -76,7 +85,7 @@ export default function Home() {
           <Button
             type="button"
             variant={sort === "release" ? "contained" : "outlined"}
-            onClick={() => setSort("release")}
+            onClick={() => setListViewPreference({ sort: "release" })}
           >
             発売日順
           </Button>
@@ -84,7 +93,7 @@ export default function Home() {
           <Button
             type="button"
             variant={confirmOnly ? "contained" : "outlined"}
-            onClick={() => setConfirmOnly((prev) => !prev)}
+            onClick={() => setListViewPreference({ confirmOnly: !confirmOnly })}
           >
             確定のみ
           </Button>
